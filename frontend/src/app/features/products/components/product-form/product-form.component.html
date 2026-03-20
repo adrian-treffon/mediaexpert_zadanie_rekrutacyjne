@@ -1,0 +1,60 @@
+<form [formGroup]="form" (ngSubmit)="submit()" class="flex flex-col gap-4">
+
+  <div class="flex flex-col gap-1">
+    <label class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Kod</label>
+    <input formControlName="code" placeholder="np. PROD-001"
+      class="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100
+             placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors"
+      [class.border-red-500]="form.controls.code.invalid && form.controls.code.touched" />
+    @if (form.controls.code.touched) {
+      @if (form.controls.code.hasError('required')) {
+        <span class="text-xs text-red-400">Kod jest wymagany</span>
+      } @else if (form.controls.code.hasError('maxlength')) {
+        <span class="text-xs text-red-400">Kod może mieć maksymalnie 50 znaków</span>
+      }
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Nazwa</label>
+    <input formControlName="name" placeholder="Nazwa produktu"
+      class="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100
+             placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors"
+      [class.border-red-500]="form.controls.name.invalid && form.controls.name.touched" />
+    @if (form.controls.name.touched) {
+      @if (form.controls.name.hasError('required')) {
+        <span class="text-xs text-red-400">Nazwa jest wymagana</span>
+      } @else if (form.controls.name.hasError('maxlength')) {
+        <span class="text-xs text-red-400">Nazwa może mieć maksymalnie 100 znaków</span>
+      }
+    }
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <label class="text-xs font-medium text-zinc-400 uppercase tracking-wider">Cena</label>
+    <input type="text" inputmode="decimal" formControlName="price" appPriceInput
+      class="bg-zinc-800 border border-zinc-700 rounded-lg px-3 py-2 text-sm text-zinc-100
+             placeholder-zinc-600 focus:outline-none focus:border-indigo-500 transition-colors"
+      [class.border-red-500]="form.controls.price.invalid && form.controls.price.touched" />
+    @if (form.controls.price.touched) {
+      @if (form.controls.price.hasError('required')) {
+        <span class="text-xs text-red-400">Cena jest wymagana</span>
+      } @else if (form.controls.price.hasError('min')) {
+        <span class="text-xs text-red-400">Cena nie może być ujemna</span>
+      }
+    }
+  </div>
+
+  @if (error) {
+    <div class="px-3 py-2 rounded-lg bg-red-950 border border-red-800 text-red-300 text-sm">
+      {{ error }}
+    </div>
+  }
+
+  <button type="submit" [disabled]="submitting"
+    class="mt-1 px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 hover:bg-indigo-500
+           disabled:opacity-50 disabled:cursor-not-allowed text-white transition-colors cursor-pointer">
+    {{ submitting ? 'Zapisywanie...' : 'Utwórz produkt' }}
+  </button>
+
+</form>
