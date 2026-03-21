@@ -59,10 +59,10 @@ public class CreateProductCommandHandlerTests
         );
 
         // Act
-        var response = await _client.PostAsJsonAsync("/ProductsCommand", command);
+        var response = await _client.PostAsJsonAsync("/api/products", command);
 
         // Assert - HTTP
-        response.StatusCode.ShouldBe(HttpStatusCode.OK);
+        response.StatusCode.ShouldBe(HttpStatusCode.Created);
 
         // Assert - DB
         var product = await _db.Products
@@ -84,7 +84,7 @@ public class CreateProductCommandHandlerTests
         );
 
         // Act
-        var response = await _client.PostAsJsonAsync("/ProductsCommand", command);
+        var response = await _client.PostAsJsonAsync("/api/products", command);
 
         // Assert
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);

@@ -3,11 +3,11 @@ using MediatR;
 
 namespace Api.Features.Products.Command.CreateProduct;
 
-public class CreateProductCommandHandler(IProductRepository productRepository) : IRequestHandler<CreateProductCommand>
+public class CreateProductCommandHandler(IProductRepository productRepository) : IRequestHandler<CreateProductCommand, int>
 {
-    public async Task Handle(CreateProductCommand request, CancellationToken cancellationToken)
+    public async Task<int> Handle(CreateProductCommand request, CancellationToken cancellationToken)
     {
-        var product = new Product()
+        var product = new Product
         {
             Code = request.Code,
             Name = request.Name,
@@ -15,6 +15,9 @@ public class CreateProductCommandHandler(IProductRepository productRepository) :
         };
 
         productRepository.Add(product);
-        await productRepository.SaveChangesAsync();
+
+        await productRepository.SaveChangesAsync(cancellationToken);
+
+        return product.Id;
     }
 }

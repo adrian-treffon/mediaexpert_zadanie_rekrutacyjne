@@ -9,8 +9,9 @@ namespace Api.Features.Products.Queries;
 public class ProductsQueryController(ISender sender) : ControllerBase
 {
     [HttpGet]
-    public async Task<GetProductsQueryResult> GetProducts()
+    public async Task<GetProductsQueryResult> GetProducts([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10, CancellationToken cancellationToken = default)
     {
-        return await sender.Send(new GetProductsQuery());
+        var query = new GetProductsQuery(pageNumber, pageSize);
+        return await sender.Send(query, cancellationToken);
     }
 }

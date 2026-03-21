@@ -1,7 +1,7 @@
 ﻿using Shouldly;
 using Api.Features.Products.Command.CreateProduct;
 
-namespace Api.Tests.Features.Command.CreateProduct;
+namespace Api.Tests.Features.Products.Command.CreateProduct;
 
 [TestFixture]
 public class CreateProductCommandValidatorTests

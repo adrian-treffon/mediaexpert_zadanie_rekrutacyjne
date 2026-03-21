@@ -2,4 +2,4 @@
 
 namespace Api.Features.Products.Queries.GetProducts;
 
-public record GetProductsQueryResult(IEnumerable<Product> Products);
+public record GetProductsQueryResult(IEnumerable<Product> Products, int TotalCount, int PageNumber, int PageSize);

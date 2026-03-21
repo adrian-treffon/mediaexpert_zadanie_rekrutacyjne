@@ -6,8 +6,9 @@ namespace Api.Features.Shared;
 public interface IProductRepository
 {
     void Add(Product product);
-    Task<IEnumerable<Product>> GetAll();
-    Task SaveChangesAsync();
+    Task SaveChangesAsync(CancellationToken cancellationToken = default);
+    Task<(IEnumerable<Product> Items, int TotalCount)> GetAllPaged(int pageNumber, int pageSize, CancellationToken cancellationToken = default);
+
 }
 
 public class ProductRepository(DatabaseContext context) : IProductRepository
@@ -17,13 +18,23 @@ public class ProductRepository(DatabaseContext context) : IProductRepository
         context.Products.Add(product);
     }
 
-    public async Task<IEnumerable<Product>> GetAll()
+    public async Task SaveChangesAsync(CancellationToken cancellationToken = default)
     {
-       return await context.Products.ToListAsync();
+        await context.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task SaveChangesAsync()
+    public async Task<(IEnumerable<Product> Items, int TotalCount)> GetAllPaged(int pageNumber, int pageSize, CancellationToken cancellationToken = default)
     {
-        await context.SaveChangesAsync();
+        var query = context.Products.AsNoTracking();
+
+        var totalCount = await query.CountAsync(cancellationToken);
+
+        var items = await query
+            .OrderBy(p => p.Id)
+            .Skip((pageNumber - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync(cancellationToken);
+
+        return (items, totalCount);
     }
 }

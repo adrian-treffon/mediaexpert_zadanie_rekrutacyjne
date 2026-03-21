@@ -7,8 +7,8 @@ public class GetProductsQueryHandler(IProductRepository productRepository) : IRe
 {
     public async Task<GetProductsQueryResult> Handle(GetProductsQuery request, CancellationToken cancellationToken)
     {
-        var products = await productRepository.GetAll();
+        var (items, totalCount) = await productRepository.GetAllPaged(request.PageNumber, request.PageSize, cancellationToken);
 
-        return new GetProductsQueryResult(products);
+        return new GetProductsQueryResult(items, totalCount, request.PageNumber, request.PageSize);
     }
 }

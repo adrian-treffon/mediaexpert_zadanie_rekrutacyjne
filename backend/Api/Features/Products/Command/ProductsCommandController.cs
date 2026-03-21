@@ -9,9 +9,9 @@ namespace Api.Features.Products.Command;
 public class ProductsCommandController(ISender sender) : ControllerBase
 {
     [HttpPost]
-    public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command)
+    public async Task<IActionResult> CreateProduct([FromBody] CreateProductCommand command, CancellationToken cancellationToken = default)
     {
-        await sender.Send(command);
-        return Ok();
+        var id = await sender.Send(command, cancellationToken);
+        return Created($"/api/products/{id}", null);
     }
 }
