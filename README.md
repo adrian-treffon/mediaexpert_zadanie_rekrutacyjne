@@ -53,7 +53,6 @@ A full-stack product management application built with ASP.NET Core and Angular.
 │   │   │       ├── Migrations/                 # EF Core migrations
 │   │   │       └── DatabaseContext.cs
 │   │   ├── Dockerfile
-│   │   ├── entrypoint.sh                       # Runs migrations then starts API
 │   │   └── Program.cs
 │   ├── Api.Tests/                              # Unit tests (NUnit)
 │   └── Api.Integration.Tests/                 # Integration tests (NUnit, requires DB)
@@ -125,12 +124,6 @@ docker compose up db
 ```
 
 ### 2. Start the backend
-
-> **Migrations must be applied manually** before the first run:
-> ```bash
-> cd backend/Api
-> dotnet ef database update
-> ```
 
 ```bash
 cd backend/Api
