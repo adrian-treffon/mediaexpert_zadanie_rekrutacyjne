@@ -13,6 +13,7 @@ ENV PATH="$PATH:/root/.dotnet/tools"
 
 # Migracje uruchamiamy z tego samego stage co build — paczki są dostępne
 COPY entrypoint.sh /entrypoint.sh
+RUN sed -i 's/\r//' /entrypoint.sh && chmod +x /entrypoint.sh
 RUN chmod +x /entrypoint.sh
 
 ENV ASPNETCORE_URLS=http://+:5000
