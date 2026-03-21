@@ -102,8 +102,8 @@ This single command:
 | Service  | URL                          |
 |----------|------------------------------|
 | Frontend | http://localhost:4200        |
-| Backend  | http://localhost:5000        |
-| Swagger  | http://localhost:5000/swagger |
+| Backend  | http://localhost:5062        |
+| Swagger  | http://localhost:5062/swagger |
 
 ### Stop
 
@@ -127,10 +127,10 @@ docker compose up db
 
 ```bash
 cd backend/Api
-dotnet run
+dotnet run --launch-profile http
 ```
 
-The API will be available at `https://localhost:7090` (HTTPS) or `http://localhost:5062`.
+The API will be available at `http://localhost:5062`. Migrations are applied automatically on startup.
 
 ### 3. Start the frontend
 
@@ -140,7 +140,7 @@ npm install
 npm start
 ```
 
-The dev server starts at `http://localhost:4200` and proxies `/api` requests to `https://localhost:7090` via `proxy.conf.json`.
+The dev server starts at `http://localhost:4200` and proxies `/api` requests to `http://localhost:5062` via `proxy.conf.json`.
 
 ---
 
