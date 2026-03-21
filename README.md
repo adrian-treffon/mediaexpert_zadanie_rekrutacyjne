@@ -37,21 +37,45 @@ A full-stack product management application built with ASP.NET Core and Angular.
 ```
 .
 ├── backend/
-│   └── Api/
-│       ├── Features/          # CQRS handlers (Products)
-│       ├── Infrastructure/    # DbContext, repositories
-│       ├── Migrations/        # EF Core migrations
-│       ├── Dockerfile
-│       └── entrypoint.sh      # Runs migrations then starts API
+│   ├── Api/
+│   │   ├── Features/
+│   │   │   └── Products/
+│   │   │       ├── Command/
+│   │   │       │   └── CreateProduct/          # CreateProductCommand, Handler, Validator
+│   │   │       │   └── ProductsCommandController.cs
+│   │   │       ├── Queries/
+│   │   │       │   └── GetProducts/            # Query, Handler, Result, Validator
+│   │   │       │   └── ProductsQueryController.cs
+│   │   │       └── Shared/                     # Product, ProductRepository, ValidationBehaviour, ExceptionHandlingMiddleware
+│   │   ├── Infrastructure/
+│   │   │   └── Data/
+│   │   │       ├── Configurations/             # EF Core entity config
+│   │   │       ├── Migrations/                 # EF Core migrations
+│   │   │       └── DatabaseContext.cs
+│   │   ├── Dockerfile
+│   │   ├── entrypoint.sh                       # Runs migrations then starts API
+│   │   └── Program.cs
+│   ├── Api.Tests/                              # Unit tests (NUnit)
+│   └── Api.Integration.Tests/                 # Integration tests (NUnit, requires DB)
 ├── frontend/
 │   ├── src/
-│   │   ├── app/
-│   │   │   ├── components/    # product-list, product-form
-│   │   │   └── services/      # ProductService
-│   │   └── styles.css
-│   ├── e2e/                   # Playwright tests
+│   │   └── app/
+│   │       ├── core/
+│   │       ├── features/products/
+│   │       │   ├── components/
+│   │       │   │   ├── product-form/
+│   │       │   │   └── product-list/
+│   │       │   └── services/
+│   │       │       ├── product.service.ts
+│   │       │       └── product.service.spec.ts # Unit tests (Vitest)
+│   │       └── shared/directives/
+│   │           ├── price-input.directive.ts
+│   │           └── price-input.directive.spec.ts
+│   ├── e2e/
+│   │   └── products.spec.ts                   # Playwright e2e tests
 │   ├── nginx.conf
-│   ├── proxy.conf.json        # Dev proxy → backend
+│   ├── proxy.conf.json                        # Dev proxy → backend
+│   ├── playwright.config.ts
 │   └── Dockerfile
 └── docker-compose.yml
 ```
