@@ -126,18 +126,18 @@ docker compose up db
 
 ### 2. Start the backend
 
-```bash
-cd backend/Api
-dotnet run
-```
-
-The API will be available at `https://localhost:7090` (HTTPS) or `http://localhost:5000`.
-
 > **Migrations must be applied manually** before the first run:
 > ```bash
 > cd backend/Api
 > dotnet ef database update
 > ```
+
+```bash
+cd backend/Api
+dotnet run
+```
+
+The API will be available at `https://localhost:7090` (HTTPS) or `http://localhost:5062`.
 
 ### 3. Start the frontend
 
