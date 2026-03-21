@@ -45,9 +45,6 @@ namespace Api.Infrastructure.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Code")
-                        .IsUnique();
-
                     b.ToTable("Products", null, t =>
                         {
                             t.HasCheckConstraint("CK_Product_Price_GreaterThanOrEqualZero", "[Price] >= 0");

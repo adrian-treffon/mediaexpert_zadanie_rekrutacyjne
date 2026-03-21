@@ -25,12 +25,6 @@ namespace Api.Infrastructure.Data.Migrations
                     table.PrimaryKey("PK_Products", x => x.Id);
                     table.CheckConstraint("CK_Product_Price_GreaterThanOrEqualZero", "[Price] >= 0");
                 });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Products_Code",
-                table: "Products",
-                column: "Code",
-                unique: true);
         }
 
         /// <inheritdoc />

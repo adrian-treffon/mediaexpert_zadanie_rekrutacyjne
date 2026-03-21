@@ -4,7 +4,6 @@ import { ReactiveFormsModule, FormBuilder, Validators, NonNullableFormBuilder } 
 import { ProductService } from '../../services/product.service';
 import { catchError, of } from 'rxjs';
 import { PriceInputDirective } from '../../../../shared/directives/price-input.directive';
-import Decimal from 'decimal.js';
 
 @Component({
   selector: 'app-product-form',

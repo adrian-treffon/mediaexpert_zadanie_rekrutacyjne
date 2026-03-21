@@ -20,8 +20,6 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
               .IsRequired()
               .HasMaxLength(50);
 
-        builder.HasIndex(x => x.Code).IsUnique();
-
         builder.Property(x => x.Name)
                .IsRequired()
                .HasMaxLength(100);
